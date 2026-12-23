@@ -1,0 +1,90 @@
+html:has(.certificate-dialog[open]) { overflow: hidden; }
+
+.certificate-dialog {
+  --frame: clamp(0.4rem, 0.9vw, 0.85rem);
+  --available: calc(96dvh - 6.25rem - 2 * var(--frame));
+  width: calc(var(--available) * var(--ratio) + 2 * var(--frame));
+  max-width: min(65rem, 96vw);
+  max-height: 96dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 1.2rem;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 24px 90px #060c3573;
+  overscroll-behavior: contain;
+}
+
+.certificate-dialog::backdrop {
+  background: #0d1336a8;
+  backdrop-filter: blur(7px);
+}
+
+.certificate-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.65rem 1rem;
+}
+
+.certificate-header h3 {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+}
+
+.certificate-header p {
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--ink-soft);
+}
+
+.certificate-header button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--paper);
+  transition: background 160ms, color 160ms;
+}
+
+.certificate-header button:focus-visible { outline-offset: 0; outline-width: 2px; }
+.certificate-header button:hover { color: white; background: var(--accent); }
+
+.certificate-stage {
+  padding: var(--frame);
+  background: var(--mist);
+}
+
+.certificate-stage img {
+  width: 100%;
+  aspect-ratio: auto var(--ratio);
+  box-shadow: 0 3px 12px #19295319;
+}
+
+@media (max-width: 550px), (max-height: 510px) {
+  .certificate-header { padding: 0.45rem 0.75rem; }
+  .certificate-header p { font-size: 0.75rem; }
+  .certificate-dialog { border-radius: 1rem; }
+}
+
+@media (max-height: 510px) {
+  .certificate-header { padding-block: 0.25rem; }
+  .certificate-header h3 { font-size: 0.9rem; }
+  .certificate-dialog { --available: calc(96dvh - 5.5rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .certificate-dialog[open] { animation: show-certificate 240ms cubic-bezier(.2,.8,.25,1); }
+  .certificate-dialog::backdrop { animation: fade-certificate 210ms ease-out; }
+}
+
+@keyframes show-certificate {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+}
+
+@keyframes fade-certificate { from { opacity: 0; } }

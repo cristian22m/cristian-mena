@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#111429"/>
+  <rect x="86" y="100" width="62" height="62" rx="16" fill="#d8d0ff"/>
+  <path d="M86 131h30v31H86z" fill="#d8d0ff"/>
+  <text x="117" y="141" text-anchor="middle" font-family="Consolas, monospace" font-size="25" font-weight="700" fill="#111429">CM</text>
+  <text x="80" y="315" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-weight="750" font-size="108" letter-spacing="-6">Cristian Mena<tspan fill="#bcaeff">.</tspan></text>
+  <text x="86" y="392" fill="#d8d0ff" font-family="Segoe UI, Arial, sans-serif" font-weight="650" font-size="40">Ingeniero de sistemas</text>
+  <text x="86" y="464" fill="#bec5e0" font-family="Segoe UI, Arial, sans-serif" font-size="26">Desarrollo de software, datos y automatización</text>
+  <g transform="translate(887 101)">
+    <rect x="32" y="32" width="205" height="360" rx="23" fill="#201d38"/>
+    <rect x="16" y="16" width="205" height="360" rx="23" fill="#30274f"/>
+    <rect x="0" y="0" width="205" height="360" rx="23" fill="#1b203a" stroke="#42496e" stroke-width="2"/>
+    <path d="M27 67h151M27 140h151M27 213h151M27 286h151" fill="none" stroke="#42496e" stroke-width="2"/>
+    <rect x="29" y="33" width="32" height="9" rx="3" fill="#d8d0ff"/>
+    <rect x="29" y="98" width="15" height="15" rx="4" fill="#d8d0ff"/>
+    <rect x="29" y="171" width="15" height="15" rx="4" fill="#b8deff"/>
+    <rect x="29" y="244" width="15" height="15" rx="4" fill="#b9eed4"/>
+    <rect x="29" y="317" width="15" height="15" rx="4" fill="#ffdfa7"/>
+    <path d="M65 105h87M65 178h65M65 251h93M65 324h74" stroke="#bec5e0" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+  </g>
+</svg>

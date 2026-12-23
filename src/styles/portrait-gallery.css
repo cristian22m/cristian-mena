@@ -1,0 +1,70 @@
+.gallery-stage--mobile {
+  --phone-width: clamp(9.25rem, 21svh, 12rem);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  gap: clamp(0.5rem, 1.2vw, 1.25rem);
+  height: calc(var(--phone-width) * 20 / 9 + 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at 50% 100%, #b7c6ff, transparent 74%), var(--mist);
+}
+
+.project-gallery[data-portrait='false'] .gallery-stage--mobile .gallery-open {
+  width: calc(100% - 1rem);
+  box-shadow: 0 10px 22px -8px #10174755;
+}
+
+.gallery-side, .project-gallery[data-portrait='true'] .gallery-open {
+  flex: none;
+  width: var(--phone-width);
+  aspect-ratio: 9 / 20;
+  border-radius: 1.35rem;
+  border: 4px solid var(--ink);
+  background: var(--ink);
+  overflow: hidden;
+  box-shadow: 0 10px 22px -8px #10174755;
+}
+
+.gallery-side img, .project-gallery[data-portrait='true'] .gallery-open img {
+  width: 100%;
+  height: 100%;
+  border-radius: 1.05rem;
+}
+
+.gallery-side {
+  width: calc(var(--phone-width) * 0.78);
+  opacity: 0.74;
+  transform: rotate(-5deg);
+  transition: opacity 180ms ease;
+}
+
+.gallery-side:last-child { transform: rotate(5deg); }
+.gallery-side:is(:hover, :focus-visible) { opacity: 1; }
+.gallery-side img { object-fit: cover; object-position: 35% center; }
+
+.project-gallery[data-portrait='true'] dialog {
+  width: min(100vw, 32rem);
+}
+
+.project-gallery[data-portrait='true'] dialog img {
+  max-height: calc(100dvh - 10rem);
+}
+
+@media (max-width: 480px) {
+  .project-body:has([data-project='anatom-ar']) .tech-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .project-body:has([data-project='anatom-ar']) .tech-chip {
+    justify-content: center;
+    padding-inline: 0.2rem;
+    font-size: clamp(0.69rem, 3.3vw, 0.8rem);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 32rem) {
+  .project-gallery[data-portrait='true'] dialog { width: 100vw; }
+  .project-gallery[data-portrait='true'] dialog img { max-height: calc(100dvh - 3.875rem); }
+}

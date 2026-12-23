@@ -1,0 +1,39 @@
+.about-section { background: linear-gradient(var(--mist), var(--paper)); padding-top: calc(var(--section-space) * 0.8); }
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: 1rem clamp(2rem, 6vw, 5rem);
+}
+
+.about-education {
+  margin-top: 0.65rem;
+  color: var(--focus);
+  font-weight: 790;
+}
+
+.about-copy {
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  text-wrap: pretty;
+}
+
+.about-copy p:first-child {
+  color: var(--ink);
+  font-size: clamp(1.1rem, 1.65vw, 1.3rem);
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.about-copy p + p { margin-top: 1.1rem; }
+
+.about-portrait {
+  width: min(100%, 14rem);
+  margin-top: 1.25rem;
+  border-radius: 1rem;
+}
+
+@media (max-width: 760px) {
+  .about-layout { grid-template-columns: minmax(0, 1fr); }
+}

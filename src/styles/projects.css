@@ -1,0 +1,91 @@
+.projects-section {
+  --project-inset: clamp(1.5rem, 2.6vw, 2.75rem);
+  scroll-margin-top: calc(0.85rem - var(--project-inset));
+  padding-block: var(--project-inset) calc(var(--section-space) * 0.8);
+  background:
+    radial-gradient(ellipse 62% 50% at 85% 48%, #dce4ff, transparent),
+    linear-gradient(var(--mist), var(--paper));
+}
+
+.project-explorer {
+  display: grid;
+  grid-template-columns: minmax(19rem, 31%) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.project-picker h2 {
+  font-size: clamp(2rem, 3.3vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  margin-bottom: 1.25rem;
+}
+
+.project-options { display: grid; gap: 0.3rem; }
+
+.project-options button {
+  display: flex;
+  align-items: center;
+  padding: 0.68rem 0.85rem;
+  gap: 0.9rem;
+  border-radius: 1rem;
+  border: 1px solid transparent;
+  text-align: left;
+  transition: background-color 180ms, box-shadow 180ms;
+}
+
+.project-options strong {
+  display: block;
+  font: 750 clamp(1rem, 1.4vw, 1.18rem)/1.25 var(--display);
+  letter-spacing: -0.035em;
+}
+
+.project-options small {
+  display: block;
+  margin-top: 0.14rem;
+  color: var(--ink-soft);
+  font-size: 0.79rem;
+}
+
+.project-options button > svg {
+  margin-left: auto;
+  color: var(--accent);
+  transform: rotate(-90deg);
+  visibility: hidden;
+}
+
+.project-options button:hover { background: #ffffff80; }
+.project-options button[aria-pressed='true'] {
+  border-color: white;
+  color: var(--accent);
+  background: #ffffffd9;
+  box-shadow: 0 7px 24px #344c9c14;
+}
+
+.project-options button[aria-pressed='true'] > svg { visibility: visible; }
+.project-select { display: none; }
+
+.project-icon {
+  width: 2.8rem;
+  aspect-ratio: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 27%;
+  background: white;
+  box-shadow: inset 0 0 0 1px #27377e12, 0 2px 6px #27377e09;
+}
+
+.project-icon img { width: 76%; height: 76%; object-fit: contain; min-height: 0; }
+.project-icon[data-project='anatom-ar'] img { width: 100%; height: 100%; border-radius: inherit; }
+.project-icon[data-project='fitosana'] img { width: 98%; height: 92%; }
+.project-icon[data-project='multimaq-technical'] img { transform: translateY(-7%); }
+
+@media (max-width: 870px) {
+  .project-explorer { grid-template-columns: 100%; gap: 1rem; }
+  .project-picker > .project-options { display: none; }
+}
+
+:is(.project-select, .gallery-controls) button:first-child svg { transform: rotate(90deg); }
+:is(.project-select, .gallery-controls) button:last-child svg { transform: rotate(-90deg); }

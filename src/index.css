@@ -1,0 +1,24 @@
+@layer theme, base, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import './styles/fonts.css';
+@import './styles/base.css';
+@import './styles/header.css';
+@import './styles/hero.css';
+@import './styles/section-heading.css';
+@import './styles/projects.css';
+@import './styles/project-picker.css';
+@import './styles/project-card.css';
+@import './styles/project-gallery.css';
+@import './styles/portrait-gallery.css';
+@import './styles/technical-profile.css';
+@import './styles/experience.css';
+@import './styles/academic.css';
+@import './styles/certificate-viewer.css';
+@import './styles/about.css';
+@import './styles/contact.css';
+@import './styles/contact-form.css';
+@import './styles/footer.css';
+@import './styles/transitions.css';
+
+@source './';

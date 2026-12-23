@@ -1,0 +1,179 @@
+.academic-highlights {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+}
+
+.award-card, .course-list {
+  border-radius: 1.6rem;
+  padding: clamp(1.35rem, 2.65vw, 2.2rem);
+}
+
+.award-card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  background: radial-gradient(ellipse at 100% 0%, #284bfa, transparent 74%), var(--night);
+}
+
+.academic-label, .academic-school {
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: #dfe6ff;
+}
+
+.award-heading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 0.6rem;
+  align-items: center;
+  margin-top: 1.2rem;
+}
+
+.award-heading h3 {
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+}
+
+.award-logos {
+  grid-area: 1 / 2 / 3 / 3;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.award-logos img {
+  width: clamp(2.4rem, 15cqi, 3.5rem);
+  height: auto;
+  border-radius: 24%;
+  box-shadow: 0 0 0 1px #ffffff38;
+}
+
+.award-logos img:last-child {
+  padding: clamp(0.35rem, 2.2cqi, 0.55rem);
+  background: var(--surface);
+}
+
+@container (width < 19rem) {
+  .award-heading h3 { font-size: min(2rem, 11.5cqi); }
+  .academic-label { font-size: clamp(0.8rem, 5.5cqi, 0.9rem); }
+  .academic-label time { white-space: nowrap; }
+  .award-logos { grid-row: 1; }
+  .academic-school { grid-column: 1 / -1; }
+}
+
+.academic-description { margin-block: 1rem 1.4rem; max-width: 42ch; }
+
+.award-result {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  margin-top: auto;
+  border-top: 1px solid #ffffff38;
+  padding-top: 1.2rem;
+  font-size: 0.89rem;
+}
+
+.award-result strong {
+  display: block;
+  font: 750 1.22rem/1.45 var(--display);
+  letter-spacing: -0.03em;
+}
+
+.award-result span {
+  display: block;
+  margin-top: 0.22rem;
+  color: var(--glow);
+  font-size: 0.83rem;
+}
+
+.award-result svg {
+  flex: none;
+  width: 2.1rem;
+  height: 2.1rem;
+  stroke-width: 1.6;
+  color: var(--glow);
+}
+
+.course-list { background: #ffffffcf; border: 1px solid white; }
+.course-list h3 { font-size: clamp(1.5rem, 2.2vw, 1.85rem); letter-spacing: -0.04em; line-height: 1.2; }
+.course-list ul { margin-top: 0.7rem; }
+.course-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding-block: 0.6rem;
+  font-size: 0.93rem;
+  line-height: 1.35;
+}
+
+.course-list li + li { border-top: 1px solid var(--line); }
+.course-list li:last-child { padding-bottom: 0; }
+.course-list li strong { font-weight: 730; }
+.course-list li span {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ink-soft);
+  font-weight: 580;
+  font-size: 0.8rem;
+}
+.course-toggle { display: none; }
+
+.view-certificate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  border-radius: 0.72rem;
+  background: var(--mist);
+  color: var(--accent);
+  padding: 0.5rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 750;
+  min-height: 2.5rem;
+  transition: background-color 180ms, color 180ms;
+}
+
+.view-certificate svg { width: 1.1rem; height: 1.1rem; }
+.view-certificate:hover { color: white; background: var(--accent); }
+
+.award-card .view-certificate {
+  --focus: var(--glow);
+  margin-top: 1.3rem;
+  align-self: flex-start;
+  color: white;
+  background: #ffffff14;
+  border: 1px solid #ffffff52;
+  padding-inline: 1rem;
+}
+
+.award-card .view-certificate:hover { background: white; color: var(--ink); }
+
+@media (max-width: 870px) {
+  .academic-highlights { grid-template-columns: minmax(0, 1fr); }
+  .academic-description { max-width: none; }
+  .view-certificate { padding-inline: 0.65rem; min-height: 2.75rem; }
+  .course-list ul[data-expanded='false'] li:nth-child(n+4) { display: none; }
+  .course-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 0.5rem;
+    min-height: 2.75rem;
+    font-weight: 750;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+  .course-toggle::after {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .course-toggle[aria-expanded='true']::after { transform: rotate(225deg); }
+}

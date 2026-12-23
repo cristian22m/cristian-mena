@@ -1,0 +1,83 @@
+.contact-form {
+  --focus: var(--accent);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.05rem;
+  color: var(--ink);
+  padding: clamp(1.15rem, 2.3vw, 2rem);
+  border: 1px solid #fff;
+  border-radius: 1.6rem;
+  background: linear-gradient(120deg, #fff, #f0f3ff);
+  box-shadow: 0 25px 60px -20px #080c2c80;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  font-weight: 780;
+}
+
+.contact-form :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #cdd3e8;
+  border-radius: 0.7rem;
+  color: var(--ink);
+  background: var(--surface);
+  font: 550 1rem/1.5 var(--font-sans);
+  padding: 0.75rem 0.9rem;
+  transition: border-color 160ms, box-shadow 160ms;
+}
+
+.contact-form :is(input, textarea)::placeholder { color: #676e86; font-weight: 500; }
+.contact-form :is(input, textarea):focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #284bfa20;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 7.5rem;
+  max-height: 22rem;
+}
+
+.message-field, .contact-submit { grid-column: 1 / -1; }
+
+.contact-submit {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.contact-submit button { padding-inline: 1.25rem; }
+.contact-submit button svg { width: 1.1rem; height: 1.1rem; }
+
+.form-feedback {
+  flex: 1 1 11rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.form-feedback:empty { display: none; }
+.form-feedback a {
+  display: block;
+  color: var(--accent);
+  padding-block: 0.45rem;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.contact-submit button:disabled { cursor: wait; opacity: 0.7; transform: none; }
+.form-feedback[data-state='required'], .form-feedback[data-state='failed'] { color: #952e36; }
+.form-feedback[data-state='sent'] { color: #07634a; }
+
+@media (max-width: 600px) {
+  .contact-form { grid-template-columns: minmax(0, 1fr); border-radius: 1.2rem; }
+  .contact-form textarea { height: 6.4rem; min-height: 6.4rem; }
+  .contact-submit { flex-direction: column; }
+  .form-feedback { flex: auto; text-align: center; }
+  .contact-submit button { width: 100%; }
+}

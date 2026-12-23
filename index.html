@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      window.addEventListener('pagehide', (event) => {
+        if (!event.persisted) history.scrollRestoration = 'manual'
+      })
+      if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+        history.replaceState(history.state, '', location.pathname + location.search)
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f9ff" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <title>Cristian Mena | Ingeniero de sistemas</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

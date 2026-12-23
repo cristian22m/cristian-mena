@@ -1,0 +1,13 @@
+.section-heading {
+  margin-bottom: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.section-heading,
+.experience-section h2,
+.about-layout h2,
+.contact-panel h2 {
+  font-size: clamp(2.1rem, 4.2vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
